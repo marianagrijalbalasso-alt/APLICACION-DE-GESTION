@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Préstamos de Equipos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Sistema de Préstamos</h1>
+                <p class="subtitle">Control de equipos de oficina</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Form Section -->
+            <section class="form-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Registrar Nuevo Préstamo</h2>
+                    </div>
+                    <form id="loanForm" class="loan-form">
+                        <div class="form-group">
+                            <label for="employeeName">Nombre del Empleado</label>
+                            <input type="text" id="employeeName" name="employeeName" required placeholder="Ingrese el nombre del empleado">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="equipment">Equipo</label>
+                            <select id="equipment" name="equipment" required>
+                                <option value="">Seleccione un equipo</option>
+                                <option value="mouse">Mouse</option>
+                                <option value="teclado">Teclado</option>
+                                <option value="cargador">Cargador</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serialNumber">Número de Serie</label>
+                            <input type="text" id="serialNumber" name="serialNumber" required placeholder="Ingrese número de serie">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="toolCondition">Estado de la Herramienta</label>
+                            <select id="toolCondition" name="toolCondition" required>
+                                <option value="">Seleccione estado</option>
+                                <option value="bueno">Bueno</option>
+                                <option value="regular">Regular</option>
+                                <option value="dannado">Dañado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loanDate">Fecha de Préstamo</label>
+                            <input type="date" id="loanDate" name="loanDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="returnDate">Fecha de Reintegro</label>
+                            <input type="date" id="returnDate" name="returnDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cost">Costo del Equipo ($)</label>
+                            <input type="number" id="cost" name="cost" step="0.01" min="0" required placeholder="0.00">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">+</span>
+                            Registrar Préstamo
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon mouse-icon">🖱️</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="mouseCount">0</span>
+                            <span class="stat-label">Mouses Prestados</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon keyboard-icon">⌨️</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="keyboardCount">0</span>
+                            <span class="stat-label">Teclados Prestados</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon charger-icon">🔌</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="chargerCount">0</span>
+                            <span class="stat-label">Cargadores Prestados</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon total-icon">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="totalValue">$0</span>
+                            <span class="stat-label">Valor Total Prestado</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Equipment Categories -->
+            <section class="categories-section">
+                <h2>Equipos por Categoría</h2>
+                
+                <!-- Mouse Category -->
+                <div class="category-card" id="mouseCategory">
+                    <div class="category-header">
+                        <h3>🖱️ Mouse</h3>
+                        <span class="category-count" id="mouseCategoryCount">0</span>
+                    </div>
+                    <div class="category-content" id="mouseList">
+                        <p class="empty-message">No hay mouses prestados</p>
+                    </div>
+                </div>
+
+                <!-- Teclado Category -->
+                <div class="category-card" id="keyboardCategory">
+                    <div class="category-header">
+                        <h3>⌨️ Teclado</h3>
+                        <span class="category-count" id="keyboardCategoryCount">0</span>
+                    </div>
+                    <div class="category-content" id="keyboardList">
+                        <p class="empty-message">No hay teclados prestados</p>
+                    </div>
+                </div>
+
+                <!-- Cargador Category -->
+                <div class="category-card" id="chargerCategory">
+                    <div class="category-header">
+                        <h3>🔌 Cargador</h3>
+                        <span class="category-count" id="chargerCategoryCount">0</span>
+                    </div>
+                    <div class="category-content" id="chargerList">
+                        <p class="empty-message">No hay cargadores prestados</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Loans Section -->
+            <section class="loans-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Todos los Préstamos Activos</h2>
+                    </div>
+                    <div class="loans-list" id="loansList">
+                        <p class="empty-message">No hay préstamos registrados</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sistema de Gestión de Préstamos de Equipos © 2026</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
